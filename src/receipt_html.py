@@ -5,7 +5,7 @@ from html import escape as e
 
 from .app_helpers import section_label, t
 from .card_renderer import date_tag, flag_texts, not_modelled_short, ty_tag
-from .verifier import VerdictCard
+from .verifier import VerdictCard, plain_status
 
 _CLS = {"TRUE": "sj-v-true", "HALF-TRUE": "sj-v-half", "TRAP": "sj-v-trap"}
 _HEX = {"TRUE": "#14532D", "HALF-TRUE": "#92400E", "TRAP": "#991B1B"}
@@ -47,7 +47,7 @@ def receipt_html(card: VerdictCard, lang: str = "both") -> str:
         '<div class="sj-foot">',
         f'<span class="sj-ink">{e(section_label("verified", lang))}: {e(card.last_verified)}</span>',
         f'<span class="sj-badge">{e(card.verify_badge)}</span></div>',
-        f'<div class="sj-meta">{e(card.effective_label)}<br>Status: {e(card.verification_status)}</div>',
+        f'<div class="sj-meta">{e(card.effective_label)}<br>Status: {e(plain_status(card))}</div>',
         '<div class="sj-cut"></div>',
         '</div>',
     ]

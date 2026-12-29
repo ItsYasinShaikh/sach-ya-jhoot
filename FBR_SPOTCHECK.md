@@ -1,9 +1,9 @@
 # FBR spot-check: pre-launch checklist
 
 **Status: FBR tax rows checked on 29 Dec 2026** against FBR's official TY2027 withholding tax rate card
-(PDF and XLSX), the Finance Act 2026 / FBR Circular No. 02 of 2026-27, the Budget 2026-27 Salient
-Features, and FBR's overseas FAQ page. `meta.verification_level` is now `VERIFIED_PRIMARY` and
-`meta.last_verified` is `2026-12-29`.
+(PDF and XLSX), the Finance Act 2026 / Income Tax Ordinance 2001 (amended up to 30 June 2026) /
+FBR Circular No. 02 of 2026-27, the Budget 2026-27 Salient Features, and FBR's overseas FAQ page.
+`meta.verification_level` is now `VERIFIED_PRIMARY` and `meta.last_verified` is `2026-12-29`.
 
 This file records what the app uses and what the primary documents say. The earlier values had come
 from news and advisory sources only; they are kept below for audit so every changed row is traceable.
@@ -13,9 +13,10 @@ from news and advisory sources only; they are kept below for audit so every chan
 2. Rate card PDF (TY2027): <https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf>
 3. Rate card XLSX (TY2027): <https://download1.fbr.gov.pk/Docs/2026811148258398WithholdingTaxRatesCard2027.xlsx>
 4. Finance Act 2026: <https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf>
-5. FBR Circular No. 02 of 2026-27: <https://download1.fbr.gov.pk/Docs/202698139527880CircularNo2of2026-27.pdf>
-6. Budget 2026-27 salient features: <https://fbr.gov.pk/Budget2026-27/SalientFeatures/Salient-Feature.pdf>
-7. FBR overseas FAQ: <https://fbr.gov.pk/overseas-faqs/174240/174248>
+5. Income Tax Ordinance 2001, amended up to 30 June 2026: <https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf>
+6. FBR Circular No. 02 of 2026-27: <https://download1.fbr.gov.pk/Docs/202698139527880CircularNo2of2026-27.pdf>
+7. Budget 2026-27 salient features: <https://fbr.gov.pk/Budget2026-27/SalientFeatures/Salient-Feature.pdf>
+8. FBR overseas FAQ: <https://fbr.gov.pk/overseas-faqs/174240/174248>
 
 Paths are in `data/tax_tables.json`. Values below copy the JSON exactly. FBR's rate card states that
 the original statute prevails if the card contains an error.
@@ -31,7 +32,8 @@ the original statute prevails if the card contains an error.
 ## B. Salaried slabs (`salaried.slabs`, status `verified_primary`)
 
 Tax on a slab = `fixed` + `rate` x (income - `lower`). `upper: null` means no upper limit. All amounts in PKR per year.
-FBR rate card rows 11-18 and Circular No. 02 of 2026-27 (paras 7-8) match every row below.
+FBR rate card rows 11-18, Circular No. 02 of 2026-27 (paras 7-8), and the substituted table in
+Income Tax Ordinance 2001 (First Schedule, Part I, Division I, clause (2)) match every row below.
 
 | JSON path | lower | upper | fixed | rate | Check | FBR says |
 |---|---|---|---|---|---|---|
@@ -52,18 +54,19 @@ FBR rate card rows 11-18 and Circular No. 02 of 2026-27 (paras 7-8) match every 
 | `src/verifier.py` `OLD_SURCHARGE_RATE` | `0.09` (the old surcharge, used **only** to flag the "legacy myth") | [x] matches | Circular 02 of 2026-27 para 8 confirms the old salaried surcharge was 9% above Rs 10 million and was withdrawn by Finance Act 2026. |
 | `src/verifier.py` `OLD_SURCHARGE_THRESHOLD` | `10000000` (annual income above which the old surcharge applied) | [x] matches | Circular 02 of 2026-27 para 8 and section 4AB: Rs 10 million threshold. |
 | `salaried.atl_effect` | "Salary slabs are the same whether or not you are on the ATL: FBR's rate card lists one set of section 149 salary rates under R.10(a) of the Tenth Schedule, with no separate non-ATL column." | [x] matches | Rate card rows 11-18 list one salary rate per slab and no non-ATL salary rate; reference is Division-I Part-I First Schedule read with R.10(a) of Tenth Schedule. |
-| `salaried.scope_note` | Slabs apply where salary exceeds 75% of taxable income for TY2027; otherwise the non-salaried individual table applies; app models salary-only cases | [x] matches | Finance Act 2026 / consolidated Income Tax Ordinance 2001, First Schedule Part I Division I clause (2): salary income exceeding 75% of taxable income. Clause (1) covers other individuals. |
+| `salaried.scope_note` | Slabs apply where salary exceeds 75% of taxable income for TY2027; otherwise the non-salaried individual table applies; app models salary-only cases | [x] matches | Income Tax Ordinance 2001 (amended up to 30 June 2026), First Schedule Part I Division I clause (2): "Where the income of an individual chargeable under the head 'salary' exceeds seventy-five per cent of his taxable income, the rates of tax to be applied shall be as set out in the following table". Clause (1) covers other individuals. |
 
 ## D. 236C (seller) and 236K (buyer) advance tax
 
-FBR rate card rows 143-145 (236C) and 150-152 (236K), the rate card XLSX, Finance Act 2026
-(Division X and Division XVIII), and Circular No. 02 of 2026-27 (para 21) were checked.
+FBR rate card rows 143-145 (236C) and 150-152 (236K), the rate card XLSX, Income Tax Ordinance 2001
+(amended up to 30 June 2026: Division X and Division XVIII, Part IV of the First Schedule),
+Finance Act 2026, and Circular No. 02 of 2026-27 (para 21) were checked.
 
 | JSON path | Current value | Check | FBR says |
 |---|---|---|---|
 | `property["236C_seller"].filer_rate` | `"0.0275"` (2.75%) | [x] matches | 2.75% of gross consideration received for ATL persons, flat across all value bands. |
 | `property["236C_seller"].non_filer_rate` | `"0.115"` (11.5%) | [x] matches | 11.5% non-ATL, flat across all value bands (rate card / Tenth Schedule). |
-| `property["236K_buyer"].filer_rate` | `"0.0125"` (1.25%) | [x] matches | 1.25% of fair market value for ATL persons, flat across all value bands. |
+| `property["236K_buyer"].filer_rate` | `"0.0125"` (1.25%) | [x] matches | 1.25% of fair market value for ATL persons, flat across all value bands; Division XVIII, Part IV, First Schedule (Ordinance amended up to 30 June 2026) and Circular 02 of 2026-27 para 21 confirm the flat rate. |
 | `property["236K_buyer"].non_filer_bands[0]` | up to 50,000,000 -> `"0.105"` (10.5%) | [x] matches | FMV up to Rs 50 million: 10.5% non-ATL. |
 | `property["236K_buyer"].non_filer_bands[1]` | up to 100,000,000 -> `"0.145"` (14.5%) | [x] matches | FMV above Rs 50 million up to Rs 100 million: 14.5% non-ATL. |
 | `property["236K_buyer"].non_filer_bands[2]` | above 100,000,000 (`up_to: null`) -> `"0.185"` (18.5%) | [x] matches | FMV above Rs 100 million: 18.5% non-ATL. |
@@ -74,9 +77,10 @@ FBR rate card rows 143-145 (236C) and 150-152 (236K), the rate card XLSX, Financ
   Finance Act 2026 / Tenth Schedule say **11.5%** and **10.5-18.5%**. [x] majority is right
   [ ] outlier is right
 - FBR's own Budget 2026-27 Salient Features summary says 236K was reduced to **1.5%**, but the
-  enacted Finance Act 2026 (Division XVIII), FBR Circular 02 of 2026-27 (para 21) and the TY2027
-  rate card all say **1.25%**. The app follows the Act and rate card (1.25%). The 5.5%/2.5% outlier
-  is not in any FBR document.
+  Income Tax Ordinance 2001 as amended up to 30 June 2026 (Division XVIII), FBR Circular 02 of
+  2026-27 (para 21), the Finance Act 2026 amendment records, and the TY2027 rate card all specify
+  **1.25%** of fair market value. The app follows the Act/Ordinance, Circular and rate card (1.25%).
+  The 5.5%/2.5% outlier is not in any FBR document.
 
 ## E. Property tax bases (statutory wording verified; modelling choices documented)
 

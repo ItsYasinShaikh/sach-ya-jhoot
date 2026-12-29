@@ -6,7 +6,7 @@
     "effective_to": "2027-06-30",
     "last_verified": "2026-12-29",
     "verification_level": "VERIFIED_PRIMARY",
-    "verification_note": "Checked on 2026-12-29 against FBR primary documents: Withholding Tax Rate Card TY2027 (PDF and XLSX, updated to 30 June 2026 under Finance Act 2026), Finance Act 2026, FBR Circular No. 02 of 2026-27, and FBR Budget 2026-27 Salient Features. Salary slabs match both the rate card and Circular 02 of 2026-27; 236C/236K ATL and non-ATL rates match the rate card. FBR's Salient Features summary says 236K was reduced to 1.5%, but the enacted Finance Act 2026, FBR Circular 02 of 2026-27 and the rate card all specify 1.25%; this file follows the Act and rate card. Estimate only, not tax advice.",
+    "verification_note": "Checked on 2026-12-29 against FBR primary documents: Withholding Tax Rate Card TY2027 (PDF and XLSX, updated to 30 June 2026 under Finance Act 2026), Finance Act 2026, FBR Circular No. 02 of 2026-27, FBR Budget 2026-27 Salient Features, and the consolidated Income Tax Ordinance 2001 amended up to 30 June 2026. Salary slabs match the rate card, Circular 02 of 2026-27, and the substituted First Schedule table in the Ordinance; the 75% salary-dominance scope rule matches clause (2), Division I, Part I, First Schedule; 236C/236K ATL and non-ATL rates match the rate card. Division XVIII in the Ordinance and Circular 02 of 2026-27 confirm 1.25% for 236K; FBR's Salient Features summary says 1.5%, recorded as an FBR-document conflict, and this file follows the Act/Ordinance, Circular and rate card. Estimate only, not tax advice.",
     "disclaimer_en": "Estimate only. Verify current SRO / IRIS challan before paying.",
     "disclaimer_ur_roman": "Sirf andaza hai. Payment se pehle maujooda SRO / IRIS challan zaroor check karein.",
     "primary_sources_verified": [
@@ -14,6 +14,7 @@
       "https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf",
       "https://download1.fbr.gov.pk/Docs/2026811148258398WithholdingTaxRatesCard2027.xlsx",
       "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf",
+      "https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf",
       "https://download1.fbr.gov.pk/Docs/202698139527880CircularNo2of2026-27.pdf",
       "https://fbr.gov.pk/Budget2026-27/SalientFeatures/Salient-Feature.pdf"
     ]
@@ -26,7 +27,8 @@
       "https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf",
       "https://download1.fbr.gov.pk/Docs/2026811148258398WithholdingTaxRatesCard2027.xlsx",
       "https://download1.fbr.gov.pk/Docs/202698139527880CircularNo2of2026-27.pdf",
-      "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf"
+      "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf",
+      "https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf"
     ],
     "slabs": [
       {
@@ -91,6 +93,7 @@
       "https://download1.fbr.gov.pk/Docs/2026811148258398WithholdingTaxRatesCard2027.xlsx",
       "https://download1.fbr.gov.pk/Docs/202698139527880CircularNo2of2026-27.pdf",
       "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf",
+      "https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf",
       "https://fbr.gov.pk/Budget2026-27/SalientFeatures/Salient-Feature.pdf"
     ],
     "late_filer_tier": "Late-filer higher rates were abolished by Finance Act 2026 (Rule 1A of the Tenth Schedule omitted; FBR Circular No. 02 of 2026-27, para 28): late filers on the ATL pay the filer rate.",

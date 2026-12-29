@@ -129,6 +129,8 @@ def test_app_property_flow_non_filer_trap():
     r = _receipt(at)
     assert "sj-v-trap" in r and ">TRAP<" in r
     assert "Verify current SRO / IRIS challan" in r
+    assert "Status: Checked against FBR TY2027 rate card &amp; Finance Act 2026" in r
+    assert "VERIFIED_PRIMARY" not in r
     assert "Stamp duty" in r and "Capital gains" in r and "Society transfer" in r
     assert "Sources disagree" not in r or "sj-flag" in r
 

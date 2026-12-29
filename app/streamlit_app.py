@@ -228,9 +228,13 @@ if res and res["mode"] == mode and same_sub:
         st.code(caption, language=None, wrap_lines=True)
         if st.toggle("Phone share button (beta)", key="share_beta"):
             share_button(png, caption, fname)
-        st.caption("Tip: to put a link on your Status, paste your app link into any free QR maker and "
-                   "add it to the image. Set SACH_APP_URL in the app secrets to append the link "
-                   "to the caption automatically.")
+        if APP_URL:
+            st.caption("Tip: to put the link on your Status image too, paste the app link into any "
+                       "free QR maker and add it to the image.")
+        else:
+            st.caption("Tip: to put a link on your Status, paste your app link into any free QR maker and "
+                       "add it to the image. Set SACH_APP_URL in the app secrets to append the link "
+                       "to the caption automatically.")
 
 st.divider()
 st.caption(h.t("disclaimer", lang))
