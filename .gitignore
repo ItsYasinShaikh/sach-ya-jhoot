@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local config (never commit these)
+.env
+.env.*
+.streamlit/secrets.toml
+secrets.toml
+
+# Temp output, logs, generated images (assets/sample_*.png are intentionally tracked)
+*.log
+*.tmp
+tmp/
+out/
+output/
+sach-ya-jhooth-*.png
+smoke*.png
+
+# Notebooks and caches
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+__MACOSX/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

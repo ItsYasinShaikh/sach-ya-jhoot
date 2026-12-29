@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "jurisdiction": "Pakistan (Federal)",
+    "tax_year": 2027,
+    "effective_from": "2026-07-01",
+    "effective_to": "2027-06-30",
+    "last_verified": "2026-12-29",
+    "verification_level": "VERIFIED_PRIMARY",
+    "verification_note": "Checked on 2026-12-29 against FBR primary documents: Withholding Tax Rate Card TY2027 (PDF and XLSX, updated to 30 June 2026 under Finance Act 2026), Finance Act 2026, FBR Circular No. 02 of 2026-27, and FBR Budget 2026-27 Salient Features. Salary slabs match both the rate card and Circular 02 of 2026-27; 236C/236K ATL and non-ATL rates match the rate card. FBR's Salient Features summary says 236K was reduced to 1.5%, but the enacted Finance Act 2026, FBR Circular 02 of 2026-27 and the rate card all specify 1.25%; this file follows the Act and rate card. Estimate only, not tax advice.",
+    "disclaimer_en": "Estimate only. Verify current SRO / IRIS challan before paying.",
+    "disclaimer_ur_roman": "Sirf andaza hai. Payment se pehle maujooda SRO / IRIS challan zaroor check karein.",
+    "primary_sources_verified": [
+      "https://fbr.gov.pk/withholding-tax-rate-card/174298/174301",
+      "https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf",
+      "https://download1.fbr.gov.pk/Docs/2026811148258398WithholdingTaxRatesCard2027.xlsx",
+      "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf",
+      "https://download1.fbr.gov.pk/Docs/202698139527880CircularNo2of2026-27.pdf",
+      "https://fbr.gov.pk/Budget2026-27/SalientFeatures/Salient-Feature.pdf"
+    ]
+  },
+  "salaried": {
+    "section_ref": "Division I, Part I, First Schedule, Income Tax Ordinance 2001 (salaried individuals)",
+    "effective_from": "2026-07-01",
+    "status": "verified_primary",
+    "source_urls": [
+      "https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf",
+      "https://download1.fbr.gov.pk/Docs/2026811148258398WithholdingTaxRatesCard2027.xlsx",
+      "https://download1.fbr.gov.pk/Docs/202698139527880CircularNo2of2026-27.pdf",
+      "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf"
+    ],
+    "slabs": [
+      {
+        "lower": 0,
+        "upper": 600000,
+        "fixed": 0,
+        "rate": "0"
+      },
+      {
+        "lower": 600000,
+        "upper": 1200000,
+        "fixed": 0,
+        "rate": "0.01"
+      },
+      {
+        "lower": 1200000,
+        "upper": 2200000,
+        "fixed": 6000,
+        "rate": "0.11"
+      },
+      {
+        "lower": 2200000,
+        "upper": 3200000,
+        "fixed": 116000,
+        "rate": "0.20"
+      },
+      {
+        "lower": 3200000,
+        "upper": 4100000,
+        "fixed": 316000,
+        "rate": "0.25"
+      },
+      {
+        "lower": 4100000,
+        "upper": 5600000,
+        "fixed": 541000,
+        "rate": "0.29"
+      },
+      {
+        "lower": 5600000,
+        "upper": 7000000,
+        "fixed": 976000,
+        "rate": "0.32"
+      },
+      {
+        "lower": 7000000,
+        "upper": null,
+        "fixed": 1424000,
+        "rate": "0.35"
+      }
+    ],
+    "surcharge_rate": "0",
+    "surcharge_note": "Section 4AB: Finance Act 2026 withdrew the 9% surcharge on salaried income above Rs 10 million; the 10% surcharge continues for other individuals and AOPs (FBR Circular No. 02 of 2026-27, para 8).",
+    "atl_effect": "Salary slabs are the same whether or not you are on the ATL: FBR's rate card lists one set of section 149 salary rates under R.10(a) of the Tenth Schedule, with no separate non-ATL column.",
+    "scope_note": "These slabs apply where income chargeable under the head 'Salary' exceeds 75% of taxable income for TY2027 (First Schedule, Part I, Division I, clause (2), as substituted by Finance Act 2026). Otherwise the non-salaried individual table applies to the whole taxable income. This app models salary-only cases."
+  },
+  "property": {
+    "status": "verified_primary",
+    "effective_from": "2026-07-01",
+    "source_urls": [
+      "https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf",
+      "https://download1.fbr.gov.pk/Docs/2026811148258398WithholdingTaxRatesCard2027.xlsx",
+      "https://download1.fbr.gov.pk/Docs/202698139527880CircularNo2of2026-27.pdf",
+      "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf",
+      "https://fbr.gov.pk/Budget2026-27/SalientFeatures/Salient-Feature.pdf"
+    ],
+    "late_filer_tier": "Late-filer higher rates were abolished by Finance Act 2026 (Rule 1A of the Tenth Schedule omitted; FBR Circular No. 02 of 2026-27, para 28): late filers on the ATL pay the filer rate.",
+    "236C_seller": {
+      "section_ref": "Section 236C, Income Tax Ordinance 2001",
+      "base": "gross amount of consideration received",
+      "filer_rate": "0.0275",
+      "non_filer_rate": "0.115"
+    },
+    "236K_buyer": {
+      "section_ref": "Section 236K, Income Tax Ordinance 2001",
+      "base": "fair market value",
+      "filer_rate": "0.0125",
+      "non_filer_bands": [
+        {
+          "up_to": 50000000,
+          "rate": "0.105"
+        },
+        {
+          "up_to": 100000000,
+          "rate": "0.145"
+        },
+        {
+          "up_to": null,
+          "rate": "0.185"
+        }
+      ]
+    },
+    "overseas_filer_rate": {
+      "rule": "Clause 111AC, Part IV, Second Schedule: a non-resident individual holding a POC or NICOP is exempt from the ATL enhanced rates under section 100BA and Rule 1 of the Tenth Schedule for 236C/236K. FBR's FAQ procedure requires POC/NICOP, stay in Pakistan under 183 days in the tax year, and Commissioner approval via the IRIS PSID process.",
+      "source_url": "https://fbr.gov.pk/overseas-faqs/174240/174248",
+      "status": "verified_primary_but_pre_finance_act_2026_page"
+    },
+    "resolved_conflicts": [
+      "Checked 2026-12-29: the pakobserver.net article quoting non-filer rates of 5.5% (236C) and 2.5% (236K) is an outlier and is refuted by FBR's TY2027 rate card (PDF/XLSX) and Finance Act 2026 / Tenth Schedule, which specify 11.5% for 236C and 10.5%/14.5%/18.5% for 236K.",
+      "FBR's Budget 2026-27 Salient Features summary says 236K was reduced to 1.5%, but the enacted Finance Act 2026 (Division XVIII), FBR Circular No. 02 of 2026-27 and the TY2027 rate card all specify 1.25%. This file follows the Act and rate card."
+    ],
+    "modelling_assumptions": [
+      "Section 236C is charged on the gross amount of consideration received. The app treats the declared price as that consideration and, if the official valuation is higher, only WARNS and shows exposure on the higher figure; it does not assume the law substitutes valuation.",
+      "Section 236K is charged on fair market value. The app uses max(official valuation, declared price) as a conservative modelling choice, not a verified statutory formula for every case."
+    ],
+    "not_modelled_unverified": [
+      "Stamp duty / registration fee (provincial/ICT, varies)",
+      "Society transfer and NDC fees (society-specific)",
+      "Capital gains tax on immovable property (reported changes in Finance Act 2026; not verified)",
+      "Deemed rental income and other 2026 changes"
+    ]
+  },
+  "inflation_reference": {
+    "status": "VERIFIED_PBS_BASE_2015_16",
+    "last_verified": "2026-12-26",
+    "base_year": "2015-16",
+    "source_urls": [
+      "https://www.pbs.gov.pk/?p=14688",
+      "https://www.finance.gov.pk/survey/chapter_20/07_Inflation.pdf"
+    ],
+    "urban_cpi": {
+      "items": 356,
+      "cities": 35,
+      "markets": 68
+    },
+    "spi": {
+      "items": 51,
+      "cities": 17,
+      "markets": 50,
+      "frequency": "weekly"
+    },
+    "note": "Counts checked against the PBS FAQ page (base year 2015-16) and the Pakistan Economic Survey 2019-20. If PBS re-bases the indices, re-check. SPI (51 essentials, weekly) and Urban CPI (356 items, monthly) are different baskets, so one is never simply 'real inflation'. Compare like with like, for example year-on-year for the same period."
+  }
+}

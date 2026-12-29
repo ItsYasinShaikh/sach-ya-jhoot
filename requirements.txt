@@ -1,0 +1,6 @@
+# Runtime dependencies for Streamlit Community Cloud. Keep this the ONLY dependency file
+# (Cloud uses the first one it finds, and one next to the entrypoint would win over this).
+# No GPU / Whisper / torch packages here. Notebook-only extras belong in a separate notebook env.
+# streamlit is pinned exactly: the custom CSS in src/ui_theme.py targets this version's DOM.
+streamlit==1.69.0
+pillow>=10.1,<14
